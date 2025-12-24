@@ -1,0 +1,38 @@
+{
+  "name": "pwa-mirror",
+  "version": "1.0.0",
+  "description": "Remote control Claude Code CLI from your phone",
+  "author": "Greg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PythonUser42/PWA-Mirror"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "pwa",
+    "remote-control",
+    "cli",
+    "websocket",
+    "tailscale"
+  ],
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w client && npm run typecheck -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
